@@ -1,0 +1,68 @@
+// Elements
+const startBtn = document.getElementById('startBtn');
+const warpEffect = document.getElementById('warpEffect');
+const home = document.getElementById('home');
+const calculator = document.getElementById('calculator');
+const backBtn = document.getElementById('backBtn');
+const calcBtn = document.getElementById('calcBtn');
+
+const properTimeInput = document.getElementById('properTime');
+const speedSlider = document.getElementById('speedSlider');
+const speedValue = document.getElementById('speedValue');
+const resultDiv = document.getElementById('result');
+const youTimeSpan = document.getElementById('youTime');
+const earthTimeSpan = document.getElementById('earthTime');
+const jumpYearsSpan = document.getElementById('jumpYears');
+
+// Update speed display
+speedSlider.addEventListener('input', () => {
+    speedValue.textContent = speedSlider.value + '%';
+});
+
+// Start button → warp → calculator
+startBtn.addEventListener('click', () => {
+    home.style.display = 'none';
+    warpEffect.classList.remove('hidden');
+
+    // Generate stars
+    const starsContainer = document.querySelector('.stars');
+    for(let i = 0; i < 400; i++) {
+        const star = document.createElement('div');
+        star.style.position = 'absolute';
+        star.style.width = '2px';
+        star.style.height = '2px';
+        star.style.background = 'white';
+        star.style.borderRadius = '50%';
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.top = Math.random() * 100 + 'vh';
+        star.style.animation = `starfield ${2 + Math.random() * 3}s linear forwards`;
+        starsContainer.appendChild(star);
+    }
+
+    setTimeout(() => {
+        warpEffect.classList.add('hidden');
+        calculator.classList.add('active');
+    }, 4500);
+});
+
+// Calculate Time Dilation
+calcBtn.addEventListener('click', () => {
+    const tau = parseFloat(properTimeInput.value);           // proper time (your clock)
+    const v_percent = parseFloat(speedSlider.value);
+    const beta = v_percent / 100;
+    const gamma = 1 / Math.sqrt(1 - beta * beta);
+
+    const t = tau * gamma;                     // Earth time
+    const jump = t - tau;
+
+    youTimeSpan.textContent = tau.toFixed(2);
+    earthTimeSpan.textContent = t.toFixed(2);
+    jumpYearsSpan.textContent = jump.toFixed(2);
+
+    resultDiv.classList.remove('hidden');
+});
+
+// Back to home
+backBtn.addEventListener('click', () => {
+    location.reload();
+});
