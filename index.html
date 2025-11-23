@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Travel Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Home Screen -->
+    <div id="home" class="screen active">
+        <div class="title">
+            <h1>TIME TRAVEL SIMULATOR</h1>
+            <p>Ready to jump through time?</p>
+        </div>
+        <button id="startBtn" class="start-button">TIME SIMULATION START</button>
+    </div>
+
+    <!-- Warp Effect -->
+    <div id="warpEffect" class="hidden">
+        <div class="stars"></div>
+        <div class="warp-lines"></div>
+        <div class="center-glow"></div>
+        <h2 class="travel-text">TRAVELING THROUGH SPACETIME...</h2>
+    </div>
+
+    <!-- Time Dilation Calculator Screen -->
+    <div id="calculator" class="screen hidden">
+        <div class="calc-container">
+            <h2>TIME DILATION CALCULATOR</h2>
+            <p>Calculate how much time passes on Earth while you travel near light speed.</p>
+
+            <div class="input-group">
+                <label>Your journey duration (years):</label>
+                <input type="number" id="properTime" value="1" min="0.1" step="0.1">
+            </div>
+
+            <div class="input-group">
+                <label>Speed (% of light speed):</label>
+                <input type="range" id="speedSlider" min="0" max="99.999" step="0.001" value="90">
+                <span id="speedValue">90%</span>
+            </div>
+
+            <button id="calcBtn">CALCULATE TIME JUMP</button>
+
+            <div id="result" class="result hidden">
+                <h3>Result:</h3>
+                <p>You experience: <span id="youTime">1</span> year</p>
+                <p>On Earth passes: <span id="earthTime">2.29</span> years</p>
+                <p class="highlight">You jumped <span id="jumpYears">1.29</span> years into the future!</p>
+            </div>
+
+            <button id="backBtn" class="back-button">← BACK TO MENU</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
